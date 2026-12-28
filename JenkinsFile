@@ -1,4 +1,3 @@
-
 pipeline {
     agent any
 
@@ -11,8 +10,8 @@ pipeline {
 
         stage('Checkout') {
             steps {
-                git branch: 'master',
-                    url: 'https://github.com/guvvanitishkumar-wq/JavaWebCalculator.git/'
+                git branch: 'feature/calculator-update',
+                    url: 'https://github.com/guvvanitishkumar-wq/JavaWebCalculator.git'
             }
         }
 
@@ -38,8 +37,7 @@ pipeline {
             steps {
                 timeout(time: 5, unit: 'MINUTES') {
                     script {
-                        def qualityGate =
-                            waitForQualityGate()
+                        def qualityGate = waitForQualityGate()
 
                         if (qualityGate.status != 'OK') {
                             error "Quality Gate failed: ${qualityGate.status}"
