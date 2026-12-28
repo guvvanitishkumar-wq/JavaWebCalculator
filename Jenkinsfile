@@ -10,7 +10,7 @@ pipeline {
 
         stage('Checkout') {
             steps {
-                git branch: 'feature/calculator-update',
+                git branch: 'master',
                     url: 'https://github.com/guvvanitishkumar-wq/JavaWebCalculator.git'
             }
         }
